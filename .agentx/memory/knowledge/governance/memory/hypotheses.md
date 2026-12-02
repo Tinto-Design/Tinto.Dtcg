@@ -14,5 +14,5 @@ agentx:
 
 - If `exporter` grows durable facts per output module (types, values, roles), a subdomain may be earned;
   decide from the module layout then.
-- If a `rayx theme` subcommand of `rayx_cli` later wraps the exporter, `exporter/command` may move to
+- If a `tinto theme` subcommand of `tinto_cli` later wraps the exporter, `exporter/command` may move to
   describe both; the domain names stay valid.

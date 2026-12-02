@@ -24,7 +24,7 @@ records the shape and what changed since it was written.
 
 - A release is a `vX.Y.Z` tag on `main` with a GitHub Release; nothing goes to crates.io
   (`git_only = true`, `publish = false`). `v0.1.0` was released on 2026-11-16, `v0.2.0` (the rename to
-  `rayx_dtcg`, made by hand) on 2026-11-17.
+  `tinto_dtcg`, made by hand) on 2026-11-17.
 - release-plz (`release-plz.toml`, `.github/workflows/release-plz.yml`) runs on pushes to `main`:
   `release` tags a `Cargo.toml` version that has no tag; `release-pr` keeps the release pull request.
   Only `feat`, `fix` and `perf` commits start a release; `chore(agentx)`, `chore(release)` and
@@ -32,17 +32,17 @@ records the shape and what changed since it was written.
 - 0.x policy: `feat`/`fix`/`perf` bump the patch; a breaking change bumps the minor and carries a
   `Migration:` footer.
 - CI (`.github/workflows/ci.yml`) on Ubuntu, macOS and Windows with toolchain 1.97.0: `cargo fmt --check`,
-  a guard against UI frameworks in the dependency tree (`nsh-`, `gpui`, `rayx` crates, except
-  `rayx_dtcg` itself), `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`,
+  a guard against UI frameworks in the dependency tree (`nsh-`, `gpui`, `tinto` crates, except
+  `tinto_dtcg` itself), `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`,
   `cargo package --workspace --list`.
 - Work is pushed straight to `main` (rebase on `origin/main`, `--force-with-lease`); pull requests exist
   only for releases.
-- Both release-plz jobs run only when `github.repository == 'rayx-ui/RayX.Dtcg'` (it named
+- Both release-plz jobs run only when `github.repository == 'Tinto-Design/Tinto.Dtcg'` (it named
   `dXnSix/dXn.DtcgNsh` until 2026-11-17, which skipped them after the transfer).
 - `v0.1.0` was released as `dxn_dtcg_nsh` (command `dtcg-nsh`) from `dXnSix/dXn.DtcgNsh`; `v0.2.0` is
-  the first release named `rayx_dtcg`, and `CHANGELOG.md`'s header names it too.
+  the first release named `tinto_dtcg`, and `CHANGELOG.md`'s header names it too.
 - `release-pr` works again: it failed from the rename until `v0.2.0` existed, because release-plz looked
-  for `rayx_dtcg` in `v0.1.0`'s tree (`cannot find package`). The next releases go through release pull
+  for `tinto_dtcg` in `v0.1.0`'s tree (`cannot find package`). The next releases go through release pull
   requests as usual.
 
 ## Backlinks
@@ -53,6 +53,6 @@ records the shape and what changed since it was written.
 - [CI workflow](../../../../.github/workflows/ci.yml)
 - [CHANGELOG](../../../../CHANGELOG.md)
 - [workspace manifest](../../../../Cargo.toml)
-- [crate manifest](../../../../crates/rayx_dtcg/Cargo.toml)
+- [crate manifest](../../../../crates/tinto_dtcg/Cargo.toml)
 - 2026-11-17 current [release rules](rules.md)
 - 2026-11-17 current [release hypotheses](hypotheses.md)

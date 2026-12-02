@@ -13,10 +13,10 @@ agentx:
 ---
 # release: hypotheses
 
-Unverified since the repository became `rayx-ui/RayX.Dtcg`; check before the next release.
+Unverified since the repository became `Tinto-Design/Tinto.Dtcg`; check before the next release.
 
 - `RELEASE_PLZ_TOKEN` pushed `v0.2.0` and created its GitHub Release; whether it may open a release pull
-  request in `rayx-ui` is not yet shown (no pull request has been needed since the move).
+  request in `Tinto-Design` is not yet shown (no pull request has been needed since the move).
 - The "Release tags" ruleset (`refs/tags/v*` cannot be updated or deleted) may not have moved with the
   repository.
 - Consumers pinned to `github.com/dXnSix/dXn.DtcgNsh` at `v0.1.0` rely on GitHub's redirect after the

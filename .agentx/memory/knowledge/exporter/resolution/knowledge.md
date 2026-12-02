@@ -18,7 +18,7 @@ agentx:
   a token the other changes) are caught here by a differing value, since NSH's layers are copied one to
   one and only add values.
 - `max_combinations` bounds two things: the structure check's selection space and the number of
-  combinations `verify_exact` resolves, both over every modifier. RayX's modes (appearance 2, accent 3,
+  combinations `verify_exact` resolves, both over every modifier. Tinto's modes (appearance 2, accent 3,
   density 2, os 4) make 48 combinations.
 - The comparison is on values in NSH's forms (`Converter::convert` on the DTCG resolution against
   `nsh_theme::resolve`'s value), so a reference the document keeps is compared after NSH resolved it.

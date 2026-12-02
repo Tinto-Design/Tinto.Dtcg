@@ -5,8 +5,8 @@
 mod common;
 
 use common::{assert_refused, json, project, read_back, run};
-use rayx_dtcg::{Export, ExportError, Options};
 use serde_json::json;
+use tinto_dtcg::{Export, ExportError, Options};
 
 fn with(role_map: Option<serde_json::Value>, roles: Option<&str>) -> Result<Export, ExportError> {
     let options = Options {

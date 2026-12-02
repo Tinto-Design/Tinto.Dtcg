@@ -13,7 +13,7 @@ agentx:
 ---
 # exporter/command: knowledge
 
-- `--check` is how a consumer's CI proves its committed theme file is current; RayX.Root runs it against
-  `../RayX/crates/rayx_components/theme.json`.
+- `--check` is how a consumer's CI proves its committed theme file is current; Tinto.Root runs it against
+  `../Tinto/crates/tinto_components/theme.json`.
 - The appearance is no option: light and dark are an ordinary modifier of the theme document, and each
   token's DTCG path is its `path` in the document, so `--appearance` and `--names` have no use.

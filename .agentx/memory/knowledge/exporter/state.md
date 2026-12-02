@@ -7,7 +7,7 @@ agentx:
   updated: 2026-11-19T03:30:00+01:00
   topics:
     - exporter
-    - rayx_dtcg
+    - tinto_dtcg
     - export-api
     - tests
   supersedes: []
@@ -23,8 +23,8 @@ what the document holds in `README.md`.
 
 ## Current Technical Shape
 
-- One workspace member, `crates/rayx_dtcg` (edition 2024, toolchain 1.97.0 from `rust-toolchain.toml`):
-  a library and the binary `rayx-dtcg` (`src/main.rs`). Until 2026-11-17 they were `dxn_dtcg_nsh` and
+- One workspace member, `crates/tinto_dtcg` (edition 2024, toolchain 1.97.0 from `rust-toolchain.toml`):
+  a library and the binary `tinto-dtcg` (`src/main.rs`). Until 2026-11-17 they were `dxn_dtcg_nsh` and
   `dtcg-nsh` (see [governance](../governance/state.md)).
 - The output is NSH's theme format (`docs/dev/theme-format.md` of the NSH fork): one document with
   `tokens`, `modifiers`, `resolutionOrder`, `{name}` references and `roles`, built as an
@@ -49,8 +49,8 @@ what the document holds in `README.md`.
   [release](../release/state.md)): `dxn_dtcg` by git tag `v1.4.0`; `nsh-theme` by the NSH fork's tag
   `nshx-0.6.0-5` (the document model, `write`, `resolve`, `check`, `check_roles`); `serde_json` from the
   workspace. `nsh-theme` is the one NSH crate allowed: CI fails when `cargo tree` lists any other `nsh-`,
-  `gpui` or `rayx` crate.
-- Tests: one integration group per feature, `crates/rayx_dtcg/tests/<feature>.rs`, selected with
+  `gpui` or `tinto` crate.
+- Tests: one integration group per feature, `crates/tinto_dtcg/tests/<feature>.rs`, selected with
   `cargo test --test <feature>`: `dependencies` (the dependency boundary), `format` (names, kinds, document
   shape), `values` (value forms), `references` (aliases), `layers` (sets, modifiers, `$extends`),
   `exactness` (`verify_exact` and the export's refusals), `roles` (role map and declarations), `cli` (the
@@ -59,10 +59,10 @@ what the document holds in `README.md`.
 
 ## Backlinks
 
-- [crate manifest](../../../../crates/rayx_dtcg/Cargo.toml)
-- [lib.rs](../../../../crates/rayx_dtcg/src/lib.rs)
-- [tests](../../../../crates/rayx_dtcg/tests)
-- [test fixtures](../../../../crates/rayx_dtcg/tests/common/mod.rs)
+- [crate manifest](../../../../crates/tinto_dtcg/Cargo.toml)
+- [lib.rs](../../../../crates/tinto_dtcg/src/lib.rs)
+- [tests](../../../../crates/tinto_dtcg/tests)
+- [test fixtures](../../../../crates/tinto_dtcg/tests/common/mod.rs)
 - [workspace manifest](../../../../Cargo.toml)
 - [rust-toolchain.toml](../../../../rust-toolchain.toml)
 - 2026-11-19 current [decision: NSH's theme format through `nsh-theme`](../../decisions/exporter/resolution/2026-11-19-exporter-resolution-nsh-theme-format.md) (epic `theme-roles`)

@@ -1,4 +1,4 @@
-//! `rayx-dtcg`: writing, `--check` on a current, a stale and a missing
+//! `tinto-dtcg`: writing, `--check` on a current, a stale and a missing
 //! file, `--max-combinations`, the role files, a refusal's exit code and
 //! message, and the removed `--appearance` and `--names`.
 
@@ -19,8 +19,8 @@ fn project_dir(tag: &str) -> PathBuf {
     dir
 }
 
-fn rayx_dtcg(dir: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_rayx-dtcg"))
+fn tinto_dtcg(dir: &Path, args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_tinto-dtcg"))
         .current_dir(dir)
         .args(args)
         .output()
@@ -34,10 +34,10 @@ fn stderr(out: &Output) -> String {
 #[test]
 fn it_writes_the_export() {
     let dir = project_dir("write");
-    let out = rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"]);
+    let out = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"]);
     assert!(out.status.success(), "{}", stderr(&out));
     let written = std::fs::read_to_string(dir.join("theme.json")).unwrap();
-    let export = common::run(&common::project(), &rayx_dtcg::Options::default()).unwrap();
+    let export = common::run(&common::project(), &tinto_dtcg::Options::default()).unwrap();
     assert_eq!(written, export.text());
 }
 
@@ -45,17 +45,17 @@ fn it_writes_the_export() {
 fn check_passes_a_current_file_and_fails_a_stale_or_missing_one() {
     let dir = project_dir("check");
     assert!(
-        rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"])
+        tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"])
             .status
             .success()
     );
-    let current = rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", "--check"]);
+    let current = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", "--check"]);
     assert!(current.status.success(), "{}", stderr(&current));
 
     let mut text = std::fs::read_to_string(dir.join("theme.json")).unwrap();
     text.push(' ');
     std::fs::write(dir.join("theme.json"), &text).unwrap();
-    let stale = rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", "--check"]);
+    let stale = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", "--check"]);
     assert_eq!(stale.status.code(), Some(1));
     assert!(
         stderr(&stale).contains("theme.json is stale"),
@@ -68,7 +68,7 @@ fn check_passes_a_current_file_and_fails_a_stale_or_missing_one() {
         "--check writes nothing"
     );
 
-    let missing = rayx_dtcg(
+    let missing = tinto_dtcg(
         &dir,
         &["acme.resolver.json", "-o", "absent.json", "--check"],
     );
@@ -84,7 +84,7 @@ fn check_passes_a_current_file_and_fails_a_stale_or_missing_one() {
 #[test]
 fn max_combinations_bounds_the_checks() {
     let dir = project_dir("max");
-    let low = rayx_dtcg(
+    let low = tinto_dtcg(
         &dir,
         &[
             "acme.resolver.json",
@@ -96,7 +96,7 @@ fn max_combinations_bounds_the_checks() {
     );
     assert_eq!(low.status.code(), Some(1));
     assert!(stderr(&low).contains("8 combinations"), "{}", stderr(&low));
-    let enough = rayx_dtcg(
+    let enough = tinto_dtcg(
         &dir,
         &[
             "acme.resolver.json",
@@ -122,7 +122,7 @@ fn the_role_files_are_read() {
         r#"[{ "name": "primary-bg", "type": "color", "required": true }]"#,
     )
     .unwrap();
-    let out = rayx_dtcg(
+    let out = tinto_dtcg(
         &dir,
         &[
             "acme.resolver.json",
@@ -159,15 +159,15 @@ fn a_refusal_exits_with_1_and_prints_every_reason() {
     std::fs::write(dir.join("dark.json"), "{}").unwrap();
     std::fs::write(dir.join("forest.json"), "{}").unwrap();
     std::fs::write(dir.join("compact.json"), "{}").unwrap();
-    let out = rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"]);
+    let out = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json"]);
     assert_eq!(out.status.code(), Some(1));
     let err = stderr(&out);
     assert!(
-        err.contains("rayx-dtcg: `a`: a `strokeStyle` token"),
+        err.contains("tinto-dtcg: `a`: a `strokeStyle` token"),
         "{err}"
     );
     assert!(
-        err.contains("rayx-dtcg: `b`: a `strokeStyle` token"),
+        err.contains("tinto-dtcg: `b`: a `strokeStyle` token"),
         "{err}"
     );
     assert!(!dir.join("theme.json").exists());
@@ -177,7 +177,7 @@ fn a_refusal_exits_with_1_and_prints_every_reason() {
 fn the_removed_flags_are_usage_errors_that_name_them() {
     let dir = project_dir("removed");
     for flag in ["--appearance", "--names"] {
-        let out = rayx_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", flag, "x"]);
+        let out = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", flag, "x"]);
         assert_eq!(out.status.code(), Some(2), "{flag}");
         assert!(
             stderr(&out).contains(&format!("{flag} was removed")),
@@ -185,7 +185,7 @@ fn the_removed_flags_are_usage_errors_that_name_them() {
             stderr(&out)
         );
     }
-    let out = rayx_dtcg(&dir, &["acme.resolver.json"]);
+    let out = tinto_dtcg(&dir, &["acme.resolver.json"]);
     assert_eq!(out.status.code(), Some(2));
     assert!(
         stderr(&out).contains("-o <FILE> is required"),

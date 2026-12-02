@@ -1,4 +1,4 @@
-# RayX.Dtcg
+# Tinto.Dtcg
 
 Exports a [DTCG 2025.10](https://www.designtokens.org/TR/2025.10/) design-token project (a token document, or a
 resolver with its sets and modifiers) as an **NSH theme document**: the format of NSH's `docs/dev/theme-format.md`
@@ -6,11 +6,11 @@ resolver with its sets and modifiers) as an **NSH theme document**: the format o
 their source; an app ships one theme document, whose tokens, modifiers, references and roles NSH resolves itself.
 
 ```text
-rayx-dtcg design/acme.resolver.json -o theme.json --role-map design/acme.role-map.json --roles roles.json
-rayx-dtcg design/acme.resolver.json -o theme.json --check      # in CI: fails when theme.json is missing or stale
+tinto-dtcg design/acme.resolver.json -o theme.json --role-map design/acme.role-map.json --roles roles.json
+tinto-dtcg design/acme.resolver.json -o theme.json --check      # in CI: fails when theme.json is missing or stale
 ```
 
-The library, `rayx_dtcg`, does the same without I/O: `export(root, &load, &options)` takes the project's files
+The library, `tinto_dtcg`, does the same without I/O: `export(root, &load, &options)` takes the project's files
 from a loader and returns the document (an `nsh_theme::ThemeDocument`) and the role check's warnings. It resolves
 the project with [`dxn_dtcg`](https://github.com/dXnSix/dXn.Dtcg).
 
@@ -90,7 +90,7 @@ newline: the same project always gives the same bytes.
 ## The command
 
 ```text
-rayx-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]
+tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]
 ```
 
 - `--check` writes nothing: it compares the export with `FILE` byte for byte and exits with 1 when the file is
@@ -101,19 +101,19 @@ rayx-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--
 
 ```toml
 [dependencies]
-rayx_dtcg = { git = "https://github.com/rayx-ui/RayX.Dtcg", tag = "vX.Y.Z" }
+tinto_dtcg = { git = "https://github.com/Tinto-Design/Tinto.Dtcg", tag = "vX.Y.Z" }
 ```
 
 The command:
 
 ```bash
-cargo install --git https://github.com/rayx-ui/RayX.Dtcg --tag vX.Y.Z rayx_dtcg
+cargo install --git https://github.com/Tinto-Design/Tinto.Dtcg --tag vX.Y.Z tinto_dtcg
 ```
 
 `v0.2.0` and earlier wrote NSH's old `cssVars` theme document. `v0.1.0` predates the rename: its package is
 `dxn_dtcg_nsh` and its command `dtcg-nsh`.
 
-Releases are listed on the [Releases page](https://github.com/rayx-ui/RayX.Dtcg/releases); see
+Releases are listed on the [Releases page](https://github.com/Tinto-Design/Tinto.Dtcg/releases); see
 [CHANGELOG.md](CHANGELOG.md) and [docs/releasing.md](docs/releasing.md).
 
 ## License

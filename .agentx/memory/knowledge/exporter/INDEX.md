@@ -7,14 +7,14 @@ agentx:
   updated: 2026-11-17T01:26:10+01:00
   topics:
     - exporter
-    - rayx_dtcg
+    - tinto_dtcg
   supersedes: []
   superseded_by: []
 ---
 # exporter
 
-RayX.Dtcg's crate, `rayx_dtcg` (`crates/rayx_dtcg`): the library `export(root, &load, &options)` and
-the `rayx-dtcg` binary.
+Tinto.Dtcg's crate, `tinto_dtcg` (`crates/tinto_dtcg`): the library `export(root, &load, &options)` and
+the `tinto-dtcg` binary.
 
 - [state.md](state.md): module map, public API, dependencies, test groups.
 - [knowledge.md](knowledge.md): loader contract, error phases, `left_out`.
@@ -24,6 +24,6 @@ the `rayx-dtcg` binary.
 Subdomains:
 
 - [resolution](resolution/INDEX.md): how `export` resolves and checks a project (`src/lib.rs`).
-- [command](command/INDEX.md): the `rayx-dtcg` command (`src/main.rs`).
+- [command](command/INDEX.md): the `tinto-dtcg` command (`src/main.rs`).
 
 What the output means (names, value types, values, references, layers, roles) is in `README.md`.

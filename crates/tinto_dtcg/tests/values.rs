@@ -7,8 +7,8 @@ mod common;
 
 use common::{assert_refused, read_back, run, tokens};
 use nsh_theme::ValueType;
-use rayx_dtcg::{Export, Options};
 use serde_json::{Value, json};
+use tinto_dtcg::{Export, Options};
 
 /// A token document of one token `t`.
 fn one(token_type: &str, value: Value, extensions: Option<Value>) -> String {

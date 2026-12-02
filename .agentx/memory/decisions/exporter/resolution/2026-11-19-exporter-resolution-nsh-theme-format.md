@@ -18,14 +18,14 @@ agentx:
 # Decision: the exporter writes NSH's theme format through `nsh-theme`, DTCG's layers one to one
 
 **Date:** 2026-11-18, the owner's settled points. **Status:** current; promoted from the epic
-`theme-roles` (RayX.Root `.agentx/tasks/theme-roles/design.json`: `D-EXPORT`, `D-LAYERS`,
+`theme-roles` (Tinto.Root `.agentx/tasks/theme-roles/design.json`: `D-EXPORT`, `D-LAYERS`,
 `D-NAMES`, `D-TYPES`), closed 2026-11-19.
 
 ## Context
 
-RayX's default theme is an NSH theme document that maps RayX's roles onto the design system's
-tokens. The exporter wrote NSH's older `cssVars` layout, and a plan for a RayX-only format
-(`todo/repurpose-for-rayx.md`, `docs/rayx-theme-format.md`) was what the owner called "a mistake".
+Tinto's default theme is an NSH theme document that maps Tinto's roles onto the design system's
+tokens. The exporter wrote NSH's older `cssVars` layout, and a plan for a Tinto-only format
+(`todo/repurpose-for-tinto.md`, `docs/tinto-theme-format.md`) was what the owner called "a mistake".
 
 ## Decision
 
@@ -40,8 +40,8 @@ tokens. The exporter wrote NSH's older `cssVars` layout, and a plan for a RayX-o
 - **Names and types are data-driven:** a token's name is its DTCG path in kebab case per segment
   joined by `-` (or its `dev.nsh` pin); `$type` maps to NSH's value types by a fixed table,
   overridable per token. Duplicates and unknown types are refused.
-- **No project specifics in the code.** RayX's specifics are in its data (`dev.nsh.*` pins, the
-  role map) and in RayX.Root's `theme_export.py`, which passes every path; the output is
+- **No project specifics in the code.** Tinto's specifics are in its data (`dev.nsh.*` pins, the
+  role map) and in Tinto.Root's `theme_export.py`, which passes every path; the output is
   deterministic.
 - Kept from before: the I/O-free loader-driven library, `dxn_dtcg`'s resolution and structure
   check, `max_combinations`, `--check`'s byte comparison. Removed: `cssVars`, `kinds.rs`,
@@ -49,12 +49,12 @@ tokens. The exporter wrote NSH's older `cssVars` layout, and a plan for a RayX-o
 
 ## Alternatives considered
 
-- A RayX-only format: retired with its documents and knowledge domain.
+- A Tinto-only format: retired with its documents and knowledge domain.
 - Flattening the modifiers into combinations: loses NSH's runtime modifier picks.
 
 ## Trade-offs accepted
 
-The exporter follows the NSH fork's format and tag (RayX's
+The exporter follows the NSH fork's format and tag (Tinto's
 `decisions/dependencies/nsh-pin/2026-11-19-dependencies-nsh-pin-one-tag.md`); `nsh-theme` is the
 one NSH crate CI allows.
 

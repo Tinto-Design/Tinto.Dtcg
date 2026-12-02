@@ -1,7 +1,7 @@
-//! `rayx-dtcg`: exports a DTCG project as an NSH theme document.
+//! `tinto-dtcg`: exports a DTCG project as an NSH theme document.
 //!
 //! ```text
-//! rayx-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>]
+//! tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>]
 //!           [--max-combinations <N>] [--check]
 //! ```
 //!
@@ -11,15 +11,15 @@
 
 use std::{path::PathBuf, process::ExitCode};
 
-use rayx_dtcg::{Options, export};
+use tinto_dtcg::{Options, export};
 
-const USAGE: &str = "usage: rayx-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]";
+const USAGE: &str = "usage: tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]";
 
 fn main() -> ExitCode {
     match run(std::env::args().skip(1).collect()) {
         Ok(code) => code,
         Err(message) => {
-            eprintln!("rayx-dtcg: {message}");
+            eprintln!("tinto-dtcg: {message}");
             ExitCode::from(2)
         }
     }
@@ -96,13 +96,13 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
         Ok(export) => export,
         Err(e) => {
             for line in &e.0 {
-                eprintln!("rayx-dtcg: {line}");
+                eprintln!("tinto-dtcg: {line}");
             }
             return Ok(ExitCode::FAILURE);
         }
     };
     for line in &export.warnings {
-        eprintln!("rayx-dtcg: {line}");
+        eprintln!("tinto-dtcg: {line}");
     }
     let text = export.text();
     if check {
@@ -110,7 +110,7 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
             Ok(current) if current == text => ExitCode::SUCCESS,
             Ok(_) => {
                 eprintln!(
-                    "rayx-dtcg: {} is stale: it is not the export of {}; run rayx-dtcg without --check",
+                    "tinto-dtcg: {} is stale: it is not the export of {}; run tinto-dtcg without --check",
                     out.display(),
                     root.display()
                 );
@@ -118,7 +118,7 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
             }
             Err(_) => {
                 eprintln!(
-                    "rayx-dtcg: {} is missing: run rayx-dtcg without --check to write it",
+                    "tinto-dtcg: {} is missing: run tinto-dtcg without --check to write it",
                     out.display()
                 );
                 ExitCode::FAILURE

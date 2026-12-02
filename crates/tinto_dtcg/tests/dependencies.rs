@@ -1,5 +1,5 @@
 //! The dependency tree: `nsh-theme` and `dxn_dtcg` from git tags, and no
-//! UI or app framework (no `nsh-*` but `nsh-theme`, no `gpui*`, no `rayx*`
+//! UI or app framework (no `nsh-*` but `nsh-theme`, no `gpui*`, no `tinto*`
 //! but this crate). CI's guard rejects the same.
 
 use std::{path::PathBuf, process::Command};
@@ -48,8 +48,8 @@ fn disallowed(name: &str) -> Option<&'static str> {
         Some("an NSH crate other than nsh-theme")
     } else if name.starts_with("gpui") {
         Some("a GPUI crate")
-    } else if name.starts_with("rayx") && name != "rayx_dtcg" {
-        Some("a RayX crate")
+    } else if name.starts_with("tinto") && name != "tinto_dtcg" {
+        Some("a Tinto crate")
     } else {
         None
     }
@@ -122,10 +122,10 @@ fn no_ui_or_app_framework_is_in_the_tree() {
 #[test]
 fn the_check_names_a_disallowed_crate() {
     assert_eq!(disallowed("nsh-theme"), None);
-    assert_eq!(disallowed("rayx_dtcg"), None);
+    assert_eq!(disallowed("tinto_dtcg"), None);
     assert!(disallowed("nsh-core").is_some());
     assert!(disallowed("gpui").is_some());
-    assert!(disallowed("rayx_app").is_some());
+    assert!(disallowed("tinto_app").is_some());
     assert!(
         git_tag(
             "git+https://github.com/dXnSix/nsh?branch=main#0123",
@@ -210,13 +210,13 @@ fn guard_passes(tree: &str) -> bool {
 #[cfg(unix)]
 #[test]
 fn ci_guard_allows_nsh_theme_alone() {
-    let allowed = "rayx_dtcg v0.2.0 (/w)\ndxn_dtcg v1.4.0\nnsh-theme v0.6.0 (https://github.com/dXnSix/nsh?tag=nshx-0.6.0-5#2d6a0615)\nnsh-theme feature \"default\"\nserde v1.0.0\n";
+    let allowed = "tinto_dtcg v0.2.0 (/w)\ndxn_dtcg v1.4.0\nnsh-theme v0.6.0 (https://github.com/dXnSix/nsh?tag=nshx-0.6.0-5#2d6a0615)\nnsh-theme feature \"default\"\nserde v1.0.0\n";
     assert!(guard_passes(allowed));
     for crate_line in [
         "nsh-core v0.6.0",
         "nsh-theme-extra v0.1.0",
         "gpui v0.2.0",
-        "rayx_app v0.12.0",
+        "tinto_app v0.12.0",
     ] {
         assert!(
             !guard_passes(&format!("{allowed}{crate_line}\n")),

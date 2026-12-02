@@ -7,7 +7,7 @@ mod common;
 
 use common::{project, refused_with, run, verify};
 use nsh_theme::Value;
-use rayx_dtcg::Options;
+use tinto_dtcg::Options;
 
 #[test]
 fn every_combination_of_the_project_matches() {

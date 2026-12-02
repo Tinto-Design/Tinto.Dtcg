@@ -16,11 +16,11 @@ agentx:
 
 - Keep the library I/O-free: everything it reads comes through `load`; file-system access belongs in
   `src/main.rs`.
-- A new feature or behavior change gets its own group `crates/rayx_dtcg/tests/<feature>.rs` built on
+- A new feature or behavior change gets its own group `crates/tinto_dtcg/tests/<feature>.rs` built on
   `tests/common`; scoped work runs `cargo test --test <feature>` (`AGENTS.md`).
-- Never depend on a UI or app framework (`gpui*`, `rayx*`, any `nsh-*` but `nsh-theme`); CI's guard and the
+- Never depend on a UI or app framework (`gpui*`, `tinto*`, any `nsh-*` but `nsh-theme`); CI's guard and the
   `dependencies` test group reject it. `nsh-theme` (NSH's theme format alone, serde and serde_json only) is
-  allowed, by an `nshx-*` tag. RayX consumes the generated file and does not depend on this crate.
+  allowed, by an `nshx-*` tag. Tinto consumes the generated file and does not depend on this crate.
 - The output is NSH's theme format (`tokens`, `modifiers`, `resolutionOrder`, `roles`), built as an
   `nsh_theme::ThemeDocument` and written by `nsh_theme::write`; the old `cssVars` layout, NSH's old kinds and
   namespaces, `--appearance` and `--names` are gone and are not brought back.

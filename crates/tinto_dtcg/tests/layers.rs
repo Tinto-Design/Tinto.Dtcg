@@ -6,8 +6,8 @@
 mod common;
 
 use common::{assert_refused, json, read_back, run};
-use rayx_dtcg::Options;
 use serde_json::json;
+use tinto_dtcg::Options;
 
 fn number(n: f64) -> serde_json::Value {
     json!({ "$type": "number", "$value": n })
@@ -52,7 +52,7 @@ fn project(documents: &[(&'static str, serde_json::Value)]) -> Vec<(&'static str
     files
 }
 
-fn export(files: &[(&'static str, String)]) -> Result<rayx_dtcg::Export, rayx_dtcg::ExportError> {
+fn export(files: &[(&'static str, String)]) -> Result<tinto_dtcg::Export, tinto_dtcg::ExportError> {
     let files: Vec<(&str, &str)> = files.iter().map(|(n, t)| (*n, t.as_str())).collect();
     run(&files, &Options::default())
 }

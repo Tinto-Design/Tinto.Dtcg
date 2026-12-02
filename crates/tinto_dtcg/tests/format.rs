@@ -6,7 +6,7 @@ mod common;
 
 use common::{assert_refused, entry, json, project, read_back, refused_with, run, tokens};
 use nsh_theme::ValueType;
-use rayx_dtcg::Options;
+use tinto_dtcg::Options;
 
 #[test]
 fn a_resolver_writes_its_name_tokens_modifiers_and_order() {

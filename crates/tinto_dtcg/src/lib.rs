@@ -19,7 +19,7 @@
 //!   a token whose values differ. [`export`] runs it before it returns.
 //!
 //! The library reads nothing itself: [`export`] takes the project's files
-//! from a loader. The `rayx-dtcg` command reads them from disk.
+//! from a loader. The `tinto-dtcg` command reads them from disk.
 
 pub mod layers;
 pub mod names;

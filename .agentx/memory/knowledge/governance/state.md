@@ -21,8 +21,8 @@ repositories. Agent memory upkeep is in [memory](memory/state.md).
 
 ## Current Technical Shape
 
-- **The project is RayX.Dtcg**: GitHub `rayx-ui/RayX.Dtcg`, checkout folder `RayX.Dtcg`, crate
-  `rayx_dtcg` (`crates/rayx_dtcg`), binary `rayx-dtcg`. It was renamed from dXn.DtcgNsh
+- **The project is Tinto.Dtcg**: GitHub `Tinto-Design/Tinto.Dtcg`, checkout folder `Tinto.Dtcg`, crate
+  `tinto_dtcg` (`crates/tinto_dtcg`), binary `tinto-dtcg`. It was renamed from dXn.DtcgNsh
   (`dxn_dtcg_nsh`, `dtcg-nsh`, `dXnSix/dXn.DtcgNsh`) on 2026-11-17.
 - The old names remain only in history: the `v0.1.0` tag and release, `CHANGELOG.md`'s 0.1.0 and 0.2.0
   sections (release-plz owns the file, see [release](../release/state.md)), the notes in `README.md` and
@@ -31,8 +31,8 @@ repositories. Agent memory upkeep is in [memory](memory/state.md).
   block; `CLAUDE.md` only imports it (`@AGENTS.md`).
 - `docs/` holds the releasing guide; the output format is specified in the NSH fork's
   `docs/dev/theme-format.md` and described in `README.md`.
-- Sibling checkouts (relative to this one): `../RayX` (RayX, consumer of the theme file),
-  `../RayX.Design` (the DTCG tokens), `../RayX.Root` (workspace root, `theme_codegen.py`);
+- Sibling checkouts (relative to this one): `../Tinto` (Tinto, consumer of the theme file),
+  `../Tinto.Design` (the DTCG tokens), `../Tinto.Root` (workspace root, `theme_codegen.py`);
   `../../dXn/dXn.Dtcg` (the `dxn_dtcg` library) and `../../dXn/nsh` (the NSH fork, read only).
 
 ## Backlinks

@@ -13,7 +13,7 @@ agentx:
 ---
 # governance
 
-How work is done in RayX.Dtcg: its name, where instructions and plans live, owner go-aheads, the
+How work is done in Tinto.Dtcg: its name, where instructions and plans live, owner go-aheads, the
 sibling repositories.
 
 - [state.md](state.md): the project's names and where old ones remain, instruction files, plans, layout.

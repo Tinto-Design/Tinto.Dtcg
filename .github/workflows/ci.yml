@@ -1,4 +1,4 @@
-name: RayX.Dtcg
+name: Tinto.Dtcg
 
 on:
   pull_request:
@@ -22,12 +22,12 @@ jobs:
       - run: cargo fmt --check
       # The exporter writes NSH's theme format and depends on no UI or app framework. Two crates
       # of those names are allowed: `nsh-theme`, the format alone (it needs only serde and
-      # serde_json), and `rayx_dtcg`, this crate. Any other `nsh-*`, `gpui*` or `rayx*` crate fails.
+      # serde_json), and `tinto_dtcg`, this crate. Any other `nsh-*`, `gpui*` or `tinto*` crate fails.
       - name: No UI framework in the dependency tree
         shell: bash
         run: |
           tree=$(cargo tree --workspace --edges all --prefix none)
-          if grep -E '^(nsh-|gpui|rayx)' <<< "$tree" | grep -v -E '^(nsh-theme|rayx_dtcg) '; then
+          if grep -E '^(nsh-|gpui|tinto)' <<< "$tree" | grep -v -E '^(nsh-theme|tinto_dtcg) '; then
             echo "::error::The exporter depends on a UI or app framework."
             exit 1
           fi

@@ -6,8 +6,8 @@ mod common;
 
 use common::{assert_refused, entry, project, read_back, run, tokens};
 use nsh_theme::{Selection, Value};
-use rayx_dtcg::Options;
 use serde_json::json;
+use tinto_dtcg::Options;
 
 #[test]
 fn a_whole_value_alias_is_a_reference() {

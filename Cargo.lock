@@ -152,15 +152,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rayx_dtcg"
-version = "0.2.0"
-dependencies = [
- "dxn_dtcg",
- "nsh-theme",
- "serde_json",
-]
-
-[[package]]
 name = "serde"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -256,6 +247,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "tinto_dtcg"
+version = "0.2.0"
+dependencies = [
+ "dxn_dtcg",
+ "nsh-theme",
+ "serde_json",
 ]
 
 [[package]]

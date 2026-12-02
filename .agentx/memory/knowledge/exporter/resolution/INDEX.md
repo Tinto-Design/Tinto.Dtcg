@@ -19,4 +19,4 @@ How `export` resolves a DTCG project and proves its output exact (`src/lib.rs`: 
 - [state.md](state.md): the pipeline step by step.
 - [knowledge.md](knowledge.md): what the exact-layers check guarantees, its cost.
 - [rules.md](rules.md): what a refactor must keep.
-- [hypotheses.md](hypotheses.md): `dxn_dtcg` capabilities the RayX refactor assumes.
+- [hypotheses.md](hypotheses.md): `dxn_dtcg` capabilities the Tinto refactor assumes.
