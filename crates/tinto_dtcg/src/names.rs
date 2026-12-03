@@ -33,8 +33,8 @@ pub fn pinned(extensions: &Value) -> Option<&str> {
         .and_then(Value::as_str)
 }
 
-/// Whether NSH takes `name` as a token's or a role's name: a non-empty
-/// string without `{` or `}`.
+/// Whether NSH takes `name` as a token's name: a non-empty string without
+/// `{` or `}`.
 pub fn valid(name: &str) -> bool {
     !name.is_empty() && !name.contains(['{', '}'])
 }

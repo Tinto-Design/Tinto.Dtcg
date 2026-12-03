@@ -3,16 +3,15 @@
 Exports a [DTCG 2025.10](https://www.designtokens.org/TR/2025.10/) design-token project (a token document, or a
 resolver with its sets and modifiers) as an **NSH theme document**: the format of NSH's `docs/dev/theme-format.md`
 (in the [NSH fork](https://github.com/dXnSix/nsh)), written with its `nsh-theme` crate. Design tools keep DTCG as
-their source; an app ships one theme document, whose tokens, modifiers, references and roles NSH resolves itself.
+their source; an app ships one theme document, whose tokens, modifiers and references NSH resolves itself.
 
 ```text
-tinto-dtcg design/acme.resolver.json -o theme.json --role-map design/acme.role-map.json --roles roles.json
+tinto-dtcg design/acme.resolver.json -o theme.json
 tinto-dtcg design/acme.resolver.json -o theme.json --check      # in CI: fails when theme.json is missing or stale
 ```
 
 The library, `tinto_dtcg`, does the same without I/O: `export(root, &load, &options)` takes the project's files
-from a loader and returns the document (an `nsh_theme::ThemeDocument`) and the role check's warnings. It resolves
-the project with [`dxn_dtcg`](https://github.com/dXnSix/dXn.Dtcg).
+from a loader and returns the document (an `nsh_theme::ThemeDocument`). It resolves the project with [`dxn_dtcg`](https://github.com/dXnSix/dXn.Dtcg).
 
 ## What the export writes
 
@@ -28,8 +27,7 @@ the project with [`dxn_dtcg`](https://github.com/dXnSix/dXn.Dtcg).
     "theme": { "default": "light", "contexts": { "light": {}, "dark": { "colors-accent": "#8080ff" } } },
     "density": { "default": "comfortable", "contexts": { "comfortable": {}, "compact": { "radius-card": 6 } } }
   },
-  "resolutionOrder": ["theme", "density"],
-  "roles": { "primary": "colors-accent" }
+  "resolutionOrder": ["theme", "density"]
 }
 ```
 
@@ -73,12 +71,6 @@ the project with [`dxn_dtcg`](https://github.com/dXnSix/dXn.Dtcg).
   of the extended group's token definitions under its own path, its own members winning and copied aliases staying
   aliases. An `$extends` in a set copies the target's entries in every layer, so the copy follows the contexts that
   set the target; one in a context copies into that context.
-- **Roles.** `--role-map <file>` is a JSON object from a role's name to a DTCG path (`{ "primary": "colors.accent"
-  }`); the document's `roles` maps each role onto that path's token, in the file's order. `--roles <file>` is NSH's
-  role-declaration JSON (`[{ "name", "type", "doc"?, "required"? }]`): with it the export runs
-  `nsh_theme::check_roles` and prints each diagnostic as `<severity> <code> <pointer>: <message>`. It fails on
-  `role-type` and `role-unmapped`. A mapping nothing declares is kept: onto a color token silently (NSH's bare
-  color form reads any name), onto any other token with the warning `role-unknown`.
 - **Exactness.** Before it writes, the export resolves every combination of one context per modifier (at most
   `--max-combinations`, 4 096 by default) with `dxn_dtcg` and the document with `nsh_theme::resolve`, and refuses
   any token whose values differ, naming it and the selection (`under accent=sky, density=touch`). The library's
@@ -90,7 +82,7 @@ newline: the same project always gives the same bytes.
 ## The command
 
 ```text
-tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]
+tinto-dtcg <ROOT> -o <FILE> [--rem <PX>] [--max-combinations <N>] [--check]
 ```
 
 - `--check` writes nothing: it compares the export with `FILE` byte for byte and exits with 1 when the file is

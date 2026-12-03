@@ -210,10 +210,10 @@ fn guard_passes(tree: &str) -> bool {
 #[cfg(unix)]
 #[test]
 fn ci_guard_allows_nsh_theme_alone() {
-    let allowed = "tinto_dtcg v0.2.0 (/w)\ndxn_dtcg v1.4.0\nnsh-theme v0.6.0 (https://github.com/dXnSix/nsh?tag=nshx-0.6.0-5#2d6a0615)\nnsh-theme feature \"default\"\nserde v1.0.0\n";
+    let allowed = "tinto_dtcg v0.2.0 (/w)\ndxn_dtcg v1.4.0\nnsh-theme v0.8.0 (https://github.com/dXnSix/nsh?tag=nshx-0.8.0-2#a464c2c0)\nnsh-theme feature \"default\"\nserde v1.0.0\n";
     assert!(guard_passes(allowed));
     for crate_line in [
-        "nsh-core v0.6.0",
+        "nsh-core v0.8.0",
         "nsh-theme-extra v0.1.0",
         "gpui v0.2.0",
         "tinto_app v0.12.0",

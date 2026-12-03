@@ -1,6 +1,6 @@
 //! `tinto-dtcg`: writing, `--check` on a current, a stale and a missing
-//! file, `--max-combinations`, the role files, a refusal's exit code and
-//! message, and the removed `--appearance` and `--names`.
+//! file, `--max-combinations`, `--rem`, a refusal's exit code and message,
+//! and the removed `--appearance`, `--names`, `--role-map` and `--roles`.
 
 mod common;
 
@@ -110,41 +110,15 @@ fn max_combinations_bounds_the_checks() {
 }
 
 #[test]
-fn the_role_files_are_read() {
-    let dir = project_dir("roles");
-    std::fs::write(
-        dir.join("roles.map.json"),
-        r#"{ "primary-bg": "colors.accent", "gutter": "spacing.gutter" }"#,
-    )
-    .unwrap();
-    std::fs::write(
-        dir.join("roles.json"),
-        r#"[{ "name": "primary-bg", "type": "color", "required": true }]"#,
-    )
-    .unwrap();
+fn rem_sets_the_points_of_a_rem() {
+    let dir = project_dir("rem");
     let out = tinto_dtcg(
         &dir,
-        &[
-            "acme.resolver.json",
-            "-o",
-            "theme.json",
-            "--role-map",
-            "roles.map.json",
-            "--roles",
-            "roles.json",
-            "--rem",
-            "10",
-        ],
+        &["acme.resolver.json", "-o", "theme.json", "--rem", "10"],
     );
     assert!(out.status.success(), "{}", stderr(&out));
-    assert!(
-        stderr(&out).contains("warning role-unknown /roles/gutter:"),
-        "{}",
-        stderr(&out)
-    );
     let written: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(dir.join("theme.json")).unwrap()).unwrap();
-    assert_eq!(written["roles"]["primary-bg"], "colors-accent");
     assert_eq!(written["tokens"]["spacing-gutter"]["value"], 10, "--rem");
 }
 
@@ -176,7 +150,7 @@ fn a_refusal_exits_with_1_and_prints_every_reason() {
 #[test]
 fn the_removed_flags_are_usage_errors_that_name_them() {
     let dir = project_dir("removed");
-    for flag in ["--appearance", "--names"] {
+    for flag in ["--appearance", "--names", "--role-map", "--roles"] {
         let out = tinto_dtcg(&dir, &["acme.resolver.json", "-o", "theme.json", flag, "x"]);
         assert_eq!(out.status.code(), Some(2), "{flag}");
         assert!(

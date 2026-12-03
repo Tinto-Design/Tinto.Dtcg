@@ -1,8 +1,7 @@
 //! `tinto-dtcg`: exports a DTCG project as an NSH theme document.
 //!
 //! ```text
-//! tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>]
-//!           [--max-combinations <N>] [--check]
+//! tinto-dtcg <ROOT> -o <FILE> [--rem <PX>] [--max-combinations <N>] [--check]
 //! ```
 //!
 //! `--check` writes nothing: it fails (exit 1) when `-o`'s file is missing
@@ -13,7 +12,8 @@ use std::{path::PathBuf, process::ExitCode};
 
 use tinto_dtcg::{Options, export};
 
-const USAGE: &str = "usage: tinto-dtcg <ROOT> -o <FILE> [--role-map <FILE>] [--roles <FILE>] [--rem <PX>] [--max-combinations <N>] [--check]";
+const USAGE: &str =
+    "usage: tinto-dtcg <ROOT> -o <FILE> [--rem <PX>] [--max-combinations <N>] [--check]";
 
 fn main() -> ExitCode {
     match run(std::env::args().skip(1).collect()) {
@@ -25,15 +25,9 @@ fn main() -> ExitCode {
     }
 }
 
-fn read(path: &PathBuf) -> Result<String, String> {
-    std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
-}
-
 fn run(args: Vec<String>) -> Result<ExitCode, String> {
     let mut root = None;
     let mut out = None;
-    let mut role_map = None;
-    let mut roles = None;
     let mut check = false;
     let mut options = Options::default();
     let mut args = args.into_iter();
@@ -44,8 +38,6 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
         };
         match arg.as_str() {
             "-o" | "--out" => out = Some(PathBuf::from(value("-o")?)),
-            "--role-map" => role_map = Some(PathBuf::from(value("--role-map")?)),
-            "--roles" => roles = Some(PathBuf::from(value("--roles")?)),
             "--rem" => {
                 options.rem = value("--rem")?
                     .parse()
@@ -60,6 +52,11 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
             "--appearance" => {
                 return Err(format!(
                     "--appearance was removed: light and dark are an ordinary modifier of the theme document now\n{USAGE}"
+                ));
+            }
+            "--role-map" | "--roles" => {
+                return Err(format!(
+                    "{arg} was removed: NSH's theme documents have no roles any more; classes and looks name the document's tokens\n{USAGE}"
                 ));
             }
             "--names" => {
@@ -78,12 +75,6 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
     }
     let root = root.ok_or(USAGE)?;
     let out = out.ok_or_else(|| format!("-o <FILE> is required\n{USAGE}"))?;
-    if let Some(path) = &role_map {
-        options.role_map = Some(read(path)?);
-    }
-    if let Some(path) = &roles {
-        options.roles = Some(read(path)?);
-    }
     // Resource ids are relative to the root's folder, as its `$ref`s are.
     let dir = root.parent().map(PathBuf::from).unwrap_or_default();
     let id = root
@@ -101,9 +92,6 @@ fn run(args: Vec<String>) -> Result<ExitCode, String> {
             return Ok(ExitCode::FAILURE);
         }
     };
-    for line in &export.warnings {
-        eprintln!("tinto-dtcg: {line}");
-    }
     let text = export.text();
     if check {
         return Ok(match std::fs::read_to_string(&out) {

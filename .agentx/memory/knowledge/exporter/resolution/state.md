@@ -4,7 +4,7 @@ agentx:
   scope: knowledge/exporter/resolution
   status: current
   created: 2026-11-17T01:30:00+01:00
-  updated: 2026-11-18T18:10:00+01:00
+  updated: 2026-12-03T11:51:00+01:00
   topics:
     - resolution
     - exactness
@@ -37,8 +37,7 @@ exactness. The resolution is in `src/lib.rs` (`Project`, `verify_exact`) and `sr
   selection when there are no modifiers) with `dxn_dtcg` and the document with `nsh_theme::resolve`, and
   compares each token's value in NSH's forms; a token that differs is refused (``` `path` (`name`) under
   a=x, b=y: DTCG resolves it to …, the document to … ```), and so is a token on one side only or a
-  diagnostic of the resolution. `export` runs it last, after the document passed `nsh_theme::check` and
-  the role check.
+  diagnostic of the resolution. `export` runs it last, after the document passed `nsh_theme::check`.
 
 ## Backlinks
 

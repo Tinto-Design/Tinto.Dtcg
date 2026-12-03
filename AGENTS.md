@@ -2,9 +2,9 @@
 
 Exports DTCG 2025.10 projects as NSH theme documents: `crates/tinto_dtcg` (library `export` and `verify_exact`, and the
 `tinto-dtcg` command). The format is NSH's, specified in the NSH fork's `docs/dev/theme-format.md`; the crate builds it
-with the fork's `nsh-theme` (the document model, `write`, `resolve` and `check_roles`) and resolves DTCG with
-`dxn_dtcg`. `README.md` describes what the export writes: names, value types, values, references, layers, the role
-map and the exactness check, and the `dev.nsh.*` extensions it reads (`name`, `type`, `gradient`).
+with the fork's `nsh-theme` (the document model, `write`, `check` and `resolve`) and resolves DTCG with
+`dxn_dtcg`. `README.md` describes what the export writes: names, value types, values, references, layers
+and the exactness check, and the `dev.nsh.*` extensions it reads (`name`, `type`, `gradient`).
 
 ## Validation
 
@@ -24,7 +24,7 @@ Each feature has its own integration-test group in `crates/tinto_dtcg/tests/<fea
 Dependencies come from git tags only, never paths, branches or commits:
 
 - `dxn_dtcg` at a dXn.Dtcg release tag (`v1.4.0`). A change this crate needs from dXn.Dtcg is released there first.
-- `nsh-theme` at an `nshx-*` tag of the NSH fork (`nshx-0.6.0-5`). It needs only serde and serde_json, and is the one
+- `nsh-theme` at an `nshx-*` tag of the NSH fork (`nshx-0.8.0-2`). It needs only serde and serde_json, and is the one
   NSH crate allowed: CI rejects any other `nsh-*`, `gpui*` or `tinto*` crate in the tree.
 
 Both are declared in `crates/tinto_dtcg/Cargo.toml`, not the workspace table, so that moving a tag releases this crate.

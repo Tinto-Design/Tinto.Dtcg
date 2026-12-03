@@ -4,7 +4,7 @@ agentx:
   scope: knowledge/exporter
   status: current
   created: 2026-11-17T01:30:00+01:00
-  updated: 2026-11-17T01:26:10+01:00
+  updated: 2026-12-03T11:51:00+01:00
   topics:
     - exporter
     - tinto_dtcg
@@ -26,4 +26,4 @@ Subdomains:
 - [resolution](resolution/INDEX.md): how `export` resolves and checks a project (`src/lib.rs`).
 - [command](command/INDEX.md): the `tinto-dtcg` command (`src/main.rs`).
 
-What the output means (names, value types, values, references, layers, roles) is in `README.md`.
+What the output means (names, value types, values, references, layers) is in `README.md`.

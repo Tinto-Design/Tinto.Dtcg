@@ -21,7 +21,6 @@ fn a_resolver_writes_its_name_tokens_modifiers_and_order() {
     assert_eq!(members, ["name", "tokens", "modifiers", "resolutionOrder"]);
     assert_eq!(doc["name"], "Acme");
     assert!(doc.get("cssVars").is_none());
-    assert!(doc.get("roles").is_none(), "no role map, no roles");
     let read = read_back(&export);
     assert_eq!(read, export.document);
 }

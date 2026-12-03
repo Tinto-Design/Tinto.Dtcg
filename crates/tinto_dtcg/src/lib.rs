@@ -12,8 +12,6 @@
 //! - **Layers.** The sets are merged into `tokens`; each modifier keeps its
 //!   name, its contexts and its default, and each context holds exactly its
 //!   DTCG entries; `resolutionOrder` keeps DTCG's order of the modifiers.
-//! - **Roles.** With a role map, `roles` maps each role onto its path's
-//!   token; with role declarations, the document is checked against them.
 //! - **Exactness.** [`verify_exact`] resolves every combination of contexts
 //!   with `dxn_dtcg` and the document with `nsh_theme::resolve`, and refuses
 //!   a token whose values differ. [`export`] runs it before it returns.
@@ -23,7 +21,6 @@
 
 pub mod layers;
 pub mod names;
-pub mod roles;
 pub mod types;
 pub mod values;
 
@@ -49,10 +46,6 @@ pub struct Options {
     /// The most combinations of contexts the structure and exactness checks
     /// resolve.
     pub max_combinations: usize,
-    /// The role map's text: a JSON object from a role's name to a DTCG path.
-    pub role_map: Option<String>,
-    /// The role declarations' text: `[{ "name", "type", "doc"?, "required"? }]`.
-    pub roles: Option<String>,
 }
 
 impl Default for Options {
@@ -60,8 +53,6 @@ impl Default for Options {
         Self {
             rem: 16.0,
             max_combinations: 4096,
-            role_map: None,
-            roles: None,
         }
     }
 }
@@ -71,9 +62,6 @@ impl Default for Options {
 pub struct Export {
     /// The NSH theme document.
     pub document: ThemeDocument,
-    /// What the role check warned about and kept (`role-unknown`), each as
-    /// `<severity> <code> <pointer>: <message>`.
-    pub warnings: Vec<String>,
 }
 
 impl Export {
@@ -311,46 +299,10 @@ pub fn export(
         return Err(failed(errors));
     }
 
-    // Roles.
-    let mut warnings = Vec::new();
-    if let Some(text) = &options.role_map {
-        let map = roles::parse_map(text).map_err(failed)?;
-        for (role, path) in map {
-            if !names::valid(&role) {
-                errors.push(format!(
-                    "role `{role}`: NSH refuses the name: a name is a non-empty string without `{{` or `}}`"
-                ));
-                continue;
-            }
-            match targets.get(&path) {
-                Some(target) => {
-                    document.set_role(role, target.name.clone());
-                }
-                None => errors.push(format!(
-                    "role `{role}` maps onto `{path}`, which names no token"
-                )),
-            }
-        }
-    }
-    if !errors.is_empty() {
-        return Err(failed(errors));
-    }
-
     // What NSH would refuse in the document.
     for diagnostic in nsh_theme::check(&document) {
         if diagnostic.is_error() {
             errors.push(described(&diagnostic));
-        }
-    }
-    if let Some(text) = &options.roles {
-        let declarations = roles::parse_declarations(text).map_err(failed)?;
-        let resolved = nsh_theme::resolve(&document, &Selection::new(), &[]);
-        for diagnostic in nsh_theme::check_roles(&document, &[], &resolved, &declarations, &[]) {
-            if diagnostic.is_error() || diagnostic.code == nsh_theme::code::ROLE_UNMAPPED {
-                errors.push(described(&diagnostic));
-            } else {
-                warnings.push(described(&diagnostic));
-            }
         }
     }
     if !errors.is_empty() {
@@ -358,7 +310,7 @@ pub fn export(
     }
 
     project.exact(&axes, &document, options)?;
-    Ok(Export { document, warnings })
+    Ok(Export { document })
 }
 
 /// Checks that `document` resolves, under every combination of one context

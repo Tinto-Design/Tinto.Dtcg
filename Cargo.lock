@@ -126,8 +126,8 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "nsh-theme"
-version = "0.6.0"
-source = "git+https://github.com/dXnSix/nsh?tag=nshx-0.6.0-5#2d6a0615cdce9556f66b0001f82fe0041944df7e"
+version = "0.8.0"
+source = "git+https://github.com/dXnSix/nsh?tag=nshx-0.8.0-2#a464c2c00a5d2e1f4fe569dbd79f2d47b17d37c2"
 dependencies = [
  "serde",
  "serde_json",
