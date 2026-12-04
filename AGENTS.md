@@ -24,7 +24,7 @@ Each feature has its own integration-test group in `crates/tinto_dtcg/tests/<fea
 Dependencies come from git tags only, never paths, branches or commits:
 
 - `dxn_dtcg` at a dXn.Dtcg release tag (`v1.4.0`). A change this crate needs from dXn.Dtcg is released there first.
-- `nsh-theme` at an `nshx-*` tag of the NSH fork (`nshx-0.8.0-2`). It needs only serde and serde_json, and is the one
+- `nsh-theme` at an `nshx-*` tag of the NSH fork (`nshx-0.8.0-3`). It needs only serde and serde_json, and is the one
   NSH crate allowed: CI rejects any other `nsh-*`, `gpui*` or `tinto*` crate in the tree.
 
 Both are declared in `crates/tinto_dtcg/Cargo.toml`, not the workspace table, so that moving a tag releases this crate.
